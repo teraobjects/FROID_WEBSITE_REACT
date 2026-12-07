@@ -253,7 +253,7 @@ Solid, rounded and plain spoken.
 - **Disabled actions:** on the phone, pale blue-grey with soft ink text. While the demo form sends, soft ink ground.
 
 ### Navigation
-White sticky bar, color Froid logo left, text links and one blue demo button right. Hover and current page are blue with a 2px underline. Below 900px, an outlined "Menu" pill opens a full-width white sheet with 1.25rem links; its label becomes "Close", and Escape closes it.
+White sticky bar, TeraObjects logo left, text links and one blue demo button right. Hover and current page are blue with a 2px underline. Below 900px, an outlined "Menu" pill opens a full-width white sheet with 1.25rem links; its label becomes "Close", and Escape closes it.
 
 ### Hairline Index
 Grouped lists with a bold name on the left, plain items on the right and a 1px frost line between groups. It carries features without cards or icons.
@@ -262,6 +262,9 @@ Grouped lists with a bold name on the left, plain items on the right and a 1px f
 A WebGL particle scene with a 3D wall unit and a temperature readout in Mona Sans. Three ticket stages drive it: 31 degrees with slow gold dust, 28 degrees with a mix of dust and snowflakes, and 24 degrees with fast white and pale-blue snowflakes. It plays through once at 3.2 seconds a stage, then the visitor controls it. The pointer pushes the particles.
 
 Particles dim behind the headline so white text stays readable. A "Pause the air" control is always present while the scene is live. With reduced motion it starts paused at the cold stage. It stops off screen, lowers its resolution on slow graphics, and falls back to a marbled still without WebGL support.
+
+### Webinar Page
+`/webinar` is a standalone campaign page with its own slim header: TeraObjects logo and one button. The hero is flat gold with navy type and the host cut out at the right. The gold drips into a navy section where a team-size slider and five pre-ticked leaks drive one large gold loss figure. Figures are always labelled as estimates. A blue panel carries the date, the LinkedIn button and a two-field form. Until the event ends, the rest of the site advertises it: a gold notice bar, a gold header button that stays in view, a full gold section with the drip edge after the home hero, and a shorter gold band before the close on the Froid, MainMan and Customers pages. All of it links to `/webinar` and removes itself afterwards.
 
 ### Working Phone
 A navy device with an ice-tinted screen that runs a sample service call. The office log beside it updates with each step, and new rows flash softly for 0.5s. Samples are labelled as samples.

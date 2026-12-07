@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import Planner from "../components/Planner";
 import Film from "../components/Film";
 import CTA from "../components/CTA";
+import WebinarPromo from "../components/WebinarPromo";
 import usePageTitle from "../components/usePageTitle";
 
 const NEEDS = [
@@ -54,6 +55,8 @@ export default function MainMan() {
           <Film id="EwJys1H28_0" title="MainMan introduction" />
         </div>
       </section>
+
+      <WebinarPromo />
 
       <CTA ink={3} heading="Put your first machine on a schedule." to="/demo?product=MainMan">Tell us what you maintain and we will show you how it looks in MainMan.</CTA>
     </>

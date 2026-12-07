@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Link, Outlet, Routes, Route, useLocation } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -7,7 +7,9 @@ import Solutions from "./pages/Solutions";
 import MainMan from "./pages/MainMan";
 import Customers from "./pages/Customers";
 import Demo from "./pages/Demo";
+import Webinar from "./pages/Webinar";
 import NotFound from "./pages/NotFound";
+import { WEBINAR, ended } from "./webinar";
 
 function ScrollManager() {
   const { pathname, hash, key } = useLocation();
@@ -19,22 +21,34 @@ function ScrollManager() {
   return null;
 }
 
+function Site() {
+  return (
+    <>
+      {!ended && (
+        <Link className="notice" to="/webinar"><strong>Live webinar, {WEBINAR.short}.</strong> <span>How much is your business silently losing?</span></Link>
+      )}
+      <Header />
+      <main id="main" tabIndex={-1}><Outlet /></main>
+    </>
+  );
+}
+
 export default function App() {
   return (
     <BrowserRouter>
       <ScrollManager />
       <a className="skip" href="#main">Skip to content</a>
-      <Header />
-      <main id="main" tabIndex={-1}>
-        <Routes>
+      <Routes>
+        <Route path="/webinar" element={<Webinar />} />
+        <Route element={<Site />}>
           <Route path="/" element={<Home />} />
           <Route path="/solutions" element={<Solutions />} />
           <Route path="/mainman" element={<MainMan />} />
           <Route path="/customers" element={<Customers />} />
           <Route path="/demo" element={<Demo />} />
           <Route path="*" element={<NotFound />} />
-        </Routes>
-      </main>
+        </Route>
+      </Routes>
       <Footer />
     </BrowserRouter>
   );

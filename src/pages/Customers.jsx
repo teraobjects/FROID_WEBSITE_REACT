@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Globe from "../components/Globe";
 import CTA from "../components/CTA";
+import WebinarPromo from "../components/WebinarPromo";
 import usePageTitle from "../components/usePageTitle";
 
 const INDIA = { team: "TeraObjects, Kerala", email: "sales@teraobjects.com", phone: "+91 8089 637 009" };
@@ -49,6 +50,8 @@ export default function Customers() {
           <img src="/media/engineers.webp" alt="Two service engineers with a laptop" width="1197" height="1122" loading="lazy" />
         </div>
       </section>
+
+      <WebinarPromo />
 
       <CTA ink={4} />
     </>

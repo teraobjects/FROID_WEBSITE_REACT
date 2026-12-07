@@ -5,6 +5,7 @@ import TicketTypes from "../components/TicketTypes";
 import AnyScreen from "../components/AnyScreen";
 import StoreBadges from "../components/StoreBadges";
 import CTA from "../components/CTA";
+import WebinarPromo from "../components/WebinarPromo";
 import usePageTitle from "../components/usePageTitle";
 
 const FEATURES = [
@@ -58,6 +59,8 @@ export default function Solutions() {
           <AnyScreen />
         </div>
       </section>
+
+      <WebinarPromo />
 
       <CTA ink={2} />
     </>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import { ended } from "../webinar";
 
 const LINKS = [
   ["/solutions", "Froid"],
@@ -23,8 +24,9 @@ export default function Header() {
     <header className="topbar">
       <div className="wrap topbar-in">
         <Link to="/" className="brand">
-          <img src="/media/froid-colour.webp" alt="Froid home" width="640" height="227" />
+          <img src="/media/teraobjects.svg" alt="TeraObjects home" width="668" height="457" />
         </Link>
+        {!ended && <Link to="/webinar" className="btn btn-gold top-live" aria-label="Live webinar"><span>Live webinar</span><span>Webinar</span></Link>}
         <button className="menu-btn" type="button" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpenAt(open ? null : key)}>
           {open ? "Close" : "Menu"}
         </button>

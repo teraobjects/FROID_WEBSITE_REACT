@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { ended } from "../webinar";
 
 const STAGES = [
   { step: "Ticket raised", status: "New", time: "09:12", temp: 31, note: "Customer reports no cooling. The office sees the ticket, the machine and its service terms." },
@@ -65,7 +66,10 @@ export default function Hero() {
         <div className="hero-copy" ref={copy}>
           <h1>Run your whole service team from one app.</h1>
           <p>Froid takes every AC service call from first ticket to signed report, with your engineers, contracts and spares in the same place.</p>
-          <Link to="/demo" className="btn btn-gold">Schedule a demo</Link>
+          <div className="row">
+            <Link to="/demo" className="btn btn-gold">Schedule a demo</Link>
+            {!ended && <Link to="/webinar" className="link link-white">Join the live webinar</Link>}
+          </div>
         </div>
         <div className="ticket">
           <div className="ticket-top">
