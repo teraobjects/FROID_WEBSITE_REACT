@@ -3,7 +3,6 @@ import Planner from "../components/Planner";
 import Film from "../components/Film";
 import CTA from "../components/CTA";
 import WebinarPromo from "../components/WebinarPromo";
-import usePageTitle from "../components/usePageTitle";
 
 const NEEDS = [
   ["Machine breakdowns", "Every work order has a priority and a due date."],
@@ -14,7 +13,6 @@ const NEEDS = [
 ];
 
 export default function MainMan() {
-  usePageTitle("MainMan | Plant and facility maintenance app");
   return (
     <>
       <section className="mm-head">

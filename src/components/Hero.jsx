@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ended } from "../webinar";
+import BorderBeam from "./BorderBeam";
 
 const STAGES = [
   { step: "Ticket raised", status: "New", time: "09:12", temp: 31, note: "Customer reports no cooling. The office sees the ticket, the machine and its service terms." },
@@ -72,6 +73,7 @@ export default function Hero() {
           </div>
         </div>
         <div className="ticket">
+          <BorderBeam />
           <div className="ticket-top">
             <div>
               <h2>No cooling, lobby</h2>

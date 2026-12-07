@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import usePageTitle from "../components/usePageTitle";
 import { ACCESS_KEY, ENDPOINT, sendForm } from "../sendForm";
 import { WEBINAR, ended } from "../webinar";
+import BorderBeam from "../components/BorderBeam";
+import Spot from "../components/Spot";
 
 const EXPECT = [
   ["A walkthrough of your work", "We tailor the demo to your business and the jobs you handle."],
@@ -12,7 +13,6 @@ const EXPECT = [
 ];
 
 export default function Demo() {
-  usePageTitle("Schedule a demo | Froid");
   const [params] = useSearchParams();
   const product = params.get("product") === "MainMan" ? "MainMan" : "Froid";
   const [status, setStatus] = useState("idle");
@@ -44,7 +44,8 @@ export default function Demo() {
             )}
           </div>
         ) : (
-          <form className="form" action={ENDPOINT} method="POST" onSubmit={submit}>
+          <Spot as="form" className="form" action={ENDPOINT} method="POST" onSubmit={submit}>
+            <BorderBeam />
             <input type="hidden" name="access_key" value={ACCESS_KEY} />
             <input type="hidden" name="subject" value={`New Demo Request - ${product}`} />
             <p className="form-note">All fields are required unless marked optional.</p>
@@ -57,7 +58,7 @@ export default function Demo() {
               <p className="form-error" role="alert">Your request wasn’t sent. Check your connection and try again, or email <a href="mailto:sales@teraobjects.com">sales@teraobjects.com</a>.</p>
             )}
             <button type="submit" className="btn btn-blue" disabled={status === "sending"}>{status === "sending" ? "Sending…" : `Request ${product} demo`}</button>
-          </form>
+          </Spot>
         )}
 
         <dl className="expect">

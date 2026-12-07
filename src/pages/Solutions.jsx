@@ -6,7 +6,6 @@ import AnyScreen from "../components/AnyScreen";
 import StoreBadges from "../components/StoreBadges";
 import CTA from "../components/CTA";
 import WebinarPromo from "../components/WebinarPromo";
-import usePageTitle from "../components/usePageTitle";
 
 const FEATURES = [
   ["Tickets", ["Work orders", "Automatic ticket creation", "QR codes that create a ticket", "Alerts and notifications", "Custom templates and checklists"]],
@@ -17,7 +16,6 @@ const FEATURES = [
 ];
 
 export default function Solutions() {
-  usePageTitle("Froid features | Field service app");
   return (
     <>
       <PageHead title="AI-powered care for every AC you service.">

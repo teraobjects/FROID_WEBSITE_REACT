@@ -266,6 +266,15 @@ Particles dim behind the headline so white text stays readable. A "Pause the air
 ### Webinar Page
 `/webinar` is a standalone campaign page with its own slim header: TeraObjects logo and one button. The hero is flat gold with navy type and the host cut out at the right. The gold drips into a navy section where a team-size slider and five pre-ticked leaks drive one large gold loss figure. Figures are always labelled as estimates. A blue panel carries the date, the LinkedIn button and a two-field form. Until the event ends, the rest of the site advertises it: a gold notice bar, a gold header button that stays in view, a full gold section with the drip edge after the home hero, and a shorter gold band before the close on the Froid, MainMan and Customers pages. All of it links to `/webinar` and removes itself afterwards.
 
+### Motion Components
+Ported to plain CSS from Magic UI and React Bits, in `src/components/`. Each has one job and a reduced-motion state.
+- **Marquee** (Magic UI Marquee, React Bits Logo Loop): the clients row. Logos are grey until hovered, fade out at both edges and pause on hover. With reduced motion they wrap into a still row.
+- **Text Reveal** (Magic UI): the home page statement lights up word by word as it scrolls to the middle of the screen.
+- **Ticker** (React Bits Scroll Velocity): the navy band of product words speeds up, or turns round, with the scroll.
+- **Border Beam** (Magic UI): a gold-to-blue light travels round the hero ticket and the demo form.
+- **Spot** (Magic UI Magic Card): a pale blue light follows the pointer across the demo form.
+- **Scroll Progress** (Magic UI): a 3px gold bar along the bottom of the header.
+
 ### Working Phone
 A navy device with an ice-tinted screen that runs a sample service call. The office log beside it updates with each step, and new rows flash softly for 0.5s. Samples are labelled as samples.
 
@@ -279,6 +288,7 @@ A navy device with an ice-tinted screen that runs a sample service call. The off
 - **Do** give moving air a pause control, a reduced-motion state and a still fallback.
 - **Do** use hairline lists for features and panels for things people operate.
 - **Do** keep touch controls at least 44px high.
+- **Do** show client logos in grey until hovered; supplied logos may not match the palette.
 
 ### Don't:
 - **Don't** put white text on yellow.

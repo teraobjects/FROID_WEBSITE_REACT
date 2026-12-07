@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { BrowserRouter, Link, Outlet, Routes, Route, useLocation } from "react-router-dom";
+import PageMeta from "./components/PageMeta";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -37,6 +38,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollManager />
+      <PageMeta />
       <a className="skip" href="#main">Skip to content</a>
       <Routes>
         <Route path="/webinar" element={<Webinar />} />

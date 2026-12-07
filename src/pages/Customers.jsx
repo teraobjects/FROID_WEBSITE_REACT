@@ -1,8 +1,8 @@
 import { useState } from "react";
 import Globe from "../components/Globe";
+import Clients from "../components/Clients";
 import CTA from "../components/CTA";
 import WebinarPromo from "../components/WebinarPromo";
-import usePageTitle from "../components/usePageTitle";
 
 const INDIA = { team: "TeraObjects, Kerala", email: "sales@teraobjects.com", phone: "+91 8089 637 009" };
 const SINGAPORE = { team: "One Click Solutions, Singapore", email: "sales@oneclicksolutions.com.sg", phone: "+65 9016 5538" };
@@ -14,7 +14,6 @@ const PLACES = [
 ];
 
 export default function Customers() {
-  usePageTitle("Customers | Froid");
   const [place, setPlace] = useState(1);
   return (
     <>
@@ -50,6 +49,8 @@ export default function Customers() {
           <img src="/media/engineers.webp" alt="Two service engineers with a laptop" width="1197" height="1122" loading="lazy" />
         </div>
       </section>
+
+      <Clients />
 
       <WebinarPromo />
 
