@@ -3,6 +3,7 @@ import Hero from "../components/Hero";
 import TryIt from "../components/TryIt";
 import Film from "../components/Film";
 import CTA from "../components/CTA";
+import WebinarPromo from "../components/WebinarPromo";
 import usePageTitle from "../components/usePageTitle";
 
 const PLACES = [
@@ -16,6 +17,8 @@ export default function Home() {
   return (
     <>
       <Hero />
+
+      <WebinarPromo lead />
 
       <section className="band">
         <div className="wrap mess">

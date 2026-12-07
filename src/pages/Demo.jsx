@@ -1,6 +1,8 @@
 import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import usePageTitle from "../components/usePageTitle";
+import { ACCESS_KEY, ENDPOINT, sendForm } from "../sendForm";
+import { WEBINAR, ended } from "../webinar";
 
 const EXPECT = [
   ["A walkthrough of your work", "We tailor the demo to your business and the jobs you handle."],
@@ -8,7 +10,6 @@ const EXPECT = [
   ["Help getting started", "Learn what a good setup looks like and how to begin quickly."],
   ["No commitment", "Look around with no pressure or obligation."],
 ];
-const ENDPOINT = "https://api.web3forms.com/submit";
 
 export default function Demo() {
   usePageTitle("Schedule a demo | Froid");
@@ -20,13 +21,7 @@ export default function Demo() {
     e.preventDefault();
     const body = new FormData(e.currentTarget);
     setStatus("sending");
-    try {
-      const res = await fetch(ENDPOINT, { method: "POST", headers: { Accept: "application/json" }, body });
-      const data = await res.json();
-      setStatus(res.ok && data.success ? "sent" : "error");
-    } catch {
-      setStatus("error");
-    }
+    setStatus((await sendForm(body)) ? "sent" : "error");
   }
 
   return (
@@ -41,10 +36,16 @@ export default function Demo() {
           <div className="form" role="status">
             <h2>Request sent.</h2>
             <p>Thank you. We will contact you to arrange your {product} demo.</p>
+            {!ended && (
+              <>
+                <p>Until then, find out how much your business is silently losing. Join our live webinar on {WEBINAR.short}.</p>
+                <Link className="btn btn-gold" to="/webinar">Join the live webinar</Link>
+              </>
+            )}
           </div>
         ) : (
           <form className="form" action={ENDPOINT} method="POST" onSubmit={submit}>
-            <input type="hidden" name="access_key" value="002ab0c6-8577-43f7-b66f-cf354cb8d35e" />
+            <input type="hidden" name="access_key" value={ACCESS_KEY} />
             <input type="hidden" name="subject" value={`New Demo Request - ${product}`} />
             <p className="form-note">All fields are required unless marked optional.</p>
             <label>Name<input type="text" name="First Name" autoComplete="name" required /></label>
