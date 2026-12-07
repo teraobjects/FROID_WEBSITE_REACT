@@ -43,17 +43,19 @@ export function createAirScene(canvas, { quietEl, stage = 0, still = false }) {
   const emit = { p0: new THREE.Vector3(), p1: new THREE.Vector3(), dir: new THREE.Vector2(), speed: 1, warm: STAGES[stage].warm, rate, wind: null };
   let warmGoal = emit.warm, speedGoal = STAGES[stage].speed, time = 0, raf = 0, last = 0;
   let slow = 0, ratio = Math.min(window.devicePixelRatio || 1, 1.75);
-  let width = 0, height = 0, visible = true, paused = still, prev = null;
+  let width = 0, height = 0, visible = true, paused = still, prev = null, worldH = 1;
+  const base = new THREE.Vector2(), cam = new THREE.Vector2();
   emit.speed = speedGoal;
 
   function place() {
     const portrait = width < 820;
     const h = 2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z;
     const w = h * camera.aspect;
-    const scale = Math.min(w * (portrait ? 0.86 : 0.5), h * 0.92) / UNIT_LENGTH;
+    worldH = h;
+    const scale = Math.min(w * (portrait ? 0.86 : 0.74), h * (portrait ? 0.92 : 1.14)) / UNIT_LENGTH;
     const top = 1.62;
     ac.unit.scale.setScalar(scale);
-    ac.unit.position.set(0, h / 2 - scale * top, 0);
+    ac.unit.position.set(0, h / 2 - scale * top - (portrait ? 0 : h * 0.07), 0);
     ac.unit.rotation.set(TILT, TURN, 0);
     // Slide right until the near end lines up with the page content above (the header's right edge).
     const row = quietEl.parentElement, rect = row.getBoundingClientRect(), box = host.getBoundingClientRect();
@@ -64,6 +66,7 @@ export function createAirScene(canvas, { quietEl, stage = 0, still = false }) {
       const right = Math.max(...[-0.1, 1.4].map((z) => tmp.set(UNIT_LENGTH / 2, 0, z).applyMatrix4(ac.unit.matrixWorld).project(camera).x));
       ac.unit.position.x += ((limit - right) * w) / 2;
     }
+    base.set(ac.unit.position.x, ac.unit.position.y);
   }
 
   let first = false;
@@ -84,6 +87,17 @@ export function createAirScene(canvas, { quietEl, stage = 0, still = false }) {
     draw();
   }
 
+  // Depth: the camera drifts with the pointer while the unit stays put, so near and far air slide past it.
+  // Scrolling lets the unit trail the page.
+  function pose(k) {
+    cam.x += (look.x * 1.3 - cam.x) * k;
+    cam.y += (look.y * 0.8 - cam.y) * k;
+    camera.position.x = cam.x; camera.position.y = cam.y;
+    const sp = THREE.MathUtils.clamp(-host.getBoundingClientRect().top / Math.max(height, 1), 0, 1);
+    ac.unit.position.set(base.x + cam.x, base.y + cam.y - sp * worldH * 0.2, 0);
+    camera.updateMatrixWorld();
+  }
+
   function edge(x, out) {
     ac.unit.updateWorldMatrix(true, true);
     out.set(x, -0.04, 0.46).applyMatrix4(ac.louver.matrixWorld);
@@ -97,6 +111,7 @@ export function createAirScene(canvas, { quietEl, stage = 0, still = false }) {
     const swing = Math.sin(time * 0.6);
     ac.louver.rotation.x = 0.62 + swing * 0.24;
     ac.unit.rotation.set(TILT + look.y * 0.03, TURN + look.x * 0.04, 0);
+    pose(k);
     edge(-2.65, emit.p0);
     edge(2.65, emit.p1);
     const angle = -2.0 + swing * 0.3;
@@ -136,7 +151,8 @@ export function createAirScene(canvas, { quietEl, stage = 0, still = false }) {
     }
     prev = { x, y };
   }
-  const onLeave = () => { prev = null; };
+  const onLeave = () => { prev = null; look.x = 0; look.y = 0; };
+  const onScroll = () => { if (paused && visible && width) { pose(1); draw(); } };
 
   ac.setTemp(STAGES[stage].temp, STAGES[stage].color);
   const ro = new ResizeObserver(resize);
@@ -145,6 +161,7 @@ export function createAirScene(canvas, { quietEl, stage = 0, still = false }) {
   ro.observe(host); ro.observe(quietEl); io.observe(host);
   host.addEventListener("pointermove", onMove);
   host.addEventListener("pointerleave", onLeave);
+  window.addEventListener("scroll", onScroll, { passive: true });
   document.addEventListener("visibilitychange", sync);
   sync();
 
@@ -162,6 +179,7 @@ export function createAirScene(canvas, { quietEl, stage = 0, still = false }) {
       ro.disconnect(); io.disconnect();
       host.removeEventListener("pointermove", onMove);
       host.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("scroll", onScroll);
       document.removeEventListener("visibilitychange", sync);
       air.dispose(); ac.dispose(); env.dispose(); renderer.dispose();
     },

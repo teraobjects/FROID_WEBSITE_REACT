@@ -3,7 +3,7 @@ import * as THREE from "three";
 // Warm air is gold dust that hangs and drifts. Cold air is white and pale-blue snowflakes that fall.
 const VERT = `attribute vec4 aData; // size, rotation, kind (0 warm, 1 cold), alpha
   uniform float uScale; uniform vec4 uQuiet; uniform float uAspect;
-  varying vec3 vInfo;
+  varying vec3 vInfo; varying vec2 vDepth;
   void main(){
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
     gl_Position = projectionMatrix * mv;
@@ -11,9 +11,11 @@ const VERT = `attribute vec4 aData; // size, rotation, kind (0 warm, 1 cold), al
     vec2 uv = gl_Position.xy / gl_Position.w * 0.5 + 0.5;
     vec2 e = max(uQuiet.xy - uv, uv - uQuiet.zw) * vec2(uAspect, 1.0);
     float away = smoothstep(0.0, 0.14, length(max(e, 0.0))); // dims behind the headline so it stays readable
+    float dist = -mv.z;
+    vDepth = vec2(smoothstep(14.5, 11.0, dist), smoothstep(17.0, 21.0, dist)); // near air is out of focus, far air hazy
     vInfo = vec3(aData.y, aData.z, aData.w * mix(0.12, 1.0, away));
   }`;
-const FRAG = `uniform vec3 uGold; uniform vec3 uWhite; uniform vec3 uTint; varying vec3 vInfo;
+const FRAG = `uniform vec3 uGold; uniform vec3 uWhite; uniform vec3 uTint; varying vec3 vInfo; varying vec2 vDepth;
   float seg(vec2 p, vec2 a, vec2 b, float w){ vec2 pa = p - a, ba = b - a; float t = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0); return 1.0 - smoothstep(w * 0.6, w, length(pa - ba * t)); }
   void main(){
     vec2 p = gl_PointCoord * 2.0 - 1.0;
@@ -21,7 +23,8 @@ const FRAG = `uniform vec3 uGold; uniform vec3 uWhite; uniform vec3 uTint; varyi
     if (r > 1.0 || vInfo.z < 0.01) discard;
     if (vInfo.y < 0.5) {
       float core = 1.0 - smoothstep(0.0, 1.0, r);
-      gl_FragColor = vec4(mix(uGold, vec3(1.0, 0.92, 0.55), core * core), vInfo.z * (0.5 + 0.5 * core));
+      float edge = 1.0 - smoothstep(mix(0.72, 0.15, vDepth.x), 1.0, r); // crisp gold, no muddy fringe
+      gl_FragColor = vec4(mix(uGold, vec3(1.0, 0.92, 0.55), core * core * 0.7), vInfo.z * edge * (1.0 - 0.45 * vDepth.x) * (1.0 - 0.35 * vDepth.y));
     } else {
       float c = cos(vInfo.x), s = sin(vInfo.x);
       p = mat2(c, -s, s, c) * p;
@@ -32,7 +35,8 @@ const FRAG = `uniform vec3 uGold; uniform vec3 uWhite; uniform vec3 uTint; varyi
       f = max(f, seg(q, vec2(0.5, 0.0), vec2(0.78, 0.3), 0.1));
       f = max(f, seg(q, vec2(0.74, 0.0), vec2(0.92, 0.17), 0.09));
       f = max(f, 1.0 - smoothstep(0.1, 0.2, r));
-      gl_FragColor = vec4(mix(uTint, uWhite, 0.55 + 0.45 * f), f * vInfo.z);
+      f = mix(f, (1.0 - smoothstep(0.2, 1.0, r)) * 0.8, vDepth.x * 0.85);
+      gl_FragColor = vec4(mix(uTint, uWhite, 0.55 + 0.45 * f), f * vInfo.z * (1.0 - 0.4 * vDepth.x) * (1.0 - 0.35 * vDepth.y));
     }
     #include <colorspace_fragment>
   }`;
@@ -73,9 +77,10 @@ export function createParticles({ count }) {
       const k = i * 3;
       pos[k] = p0.x + (p1.x - p0.x) * s + rnd(-0.1, 0.1);
       pos[k + 1] = p0.y + (p1.y - p0.y) * s + rnd(-0.06, 0.04);
-      pos[k + 2] = p0.z + (p1.z - p0.z) * s + rnd(0, 0.25);
+      const layer = Math.random(); // far behind the unit, level with it, or in front of it
+      pos[k + 2] = layer < 0.28 ? rnd(-3.4, -1.2) : layer < 0.78 ? rnd(0.2, 0.9) : rnd(2.6, 5.2);
       const m = speed * rnd(0.55, 1.3);
-      v[k] = dir.x * m + rnd(-0.35, 0.35); v[k + 1] = dir.y * m + rnd(-0.25, 0.25); v[k + 2] = rnd(0, 0.5);
+      v[k] = dir.x * m + rnd(-0.35, 0.35); v[k + 1] = dir.y * m + rnd(-0.25, 0.25); v[k + 2] = rnd(-0.1, 0.2);
       age[i] = 0; life[i] = cold ? rnd(4.2, 6.2) : rnd(3.2, 4.8);
       kind[i] = cold ? 1 : 0; size[i] = cold ? rnd(0.13, 0.3) : rnd(0.09, 0.24);
       seed[i] = Math.random() * 6.28; spin[i] = rnd(-0.9, 0.9);

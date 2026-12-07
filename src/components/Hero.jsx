@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 const STAGES = [
-  { step: "Ticket raised", status: "New", note: "Customer reports no cooling. The office sees the ticket, the machine and its service terms." },
-  { step: "Engineer on site", status: "In progress", note: "Arrival is stamped with the address. Hours, photos and spares go on the ticket." },
-  { step: "Report signed", status: "Completed", note: "Customer signs on the phone. The PDF report is ready and the cold is back." },
+  { step: "Ticket raised", status: "New", time: "09:12", temp: 31, note: "Customer reports no cooling. The office sees the ticket, the machine and its service terms." },
+  { step: "Engineer on site", status: "In progress", time: "09:48", temp: 28, note: "Arrival is stamped with the address. Hours, photos and spares go on the ticket." },
+  { step: "Report signed", status: "Completed", time: "10:20", temp: 24, note: "Customer signs on the phone. The PDF report is ready and the cold is back." },
 ];
 const LAST = STAGES.length - 1;
 
@@ -35,6 +35,18 @@ export default function Hero() {
     };
   }, []);
 
+  // Scroll depth: the copy and the ticket rise at different speeds over the unit.
+  const section = useRef(null);
+  useEffect(() => {
+    if (reduced) return undefined;
+    const el = section.current;
+    let frame = 0;
+    const update = () => { frame = 0; el.style.setProperty("--p", Math.min(1, Math.max(0, -el.getBoundingClientRect().top / el.offsetHeight)).toFixed(3)); };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(frame); };
+  }, [reduced]);
+
   useEffect(() => { air.current?.setStage(stage); }, [stage, state]);
   useEffect(() => { air.current?.setPaused(paused); }, [paused, state]);
 
@@ -47,7 +59,7 @@ export default function Hero() {
 
   const now = STAGES[stage];
   return (
-    <section className={`hero is-${state}`}>
+    <section className={`hero is-${state}`} ref={section}>
       <canvas ref={canvas} aria-hidden="true" />
       <div className="wrap hero-in">
         <div className="hero-copy" ref={copy}>
@@ -57,19 +69,35 @@ export default function Hero() {
         </div>
         <div className="ticket">
           <div className="ticket-top">
-            <h2>No cooling, lobby</h2>
+            <div>
+              <h2>No cooling, lobby</h2>
+              <p className="ticket-meta">Split AC · High priority · AMC</p>
+            </div>
             <span className="status" data-stage={stage}>{now.status}</span>
           </div>
+          <ol className="track" aria-label="Move the sample ticket along">
+            {STAGES.map((s, i) => {
+              const state = i < stage ? "done" : i === stage ? "now" : "next";
+              const run = auto && !paused && state === "now" && i < LAST;
+              return (
+                <li key={s.step} data-state={state}>
+                  <button type="button" aria-pressed={i === stage} onClick={() => { setAuto(false); setStage(i); }}>
+                    <span className="dot" aria-hidden="true">
+                      {i < stage || (i === LAST && stage === LAST) ? (
+                        <svg viewBox="0 0 16 16" width="16" height="16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                      ) : i + 1}
+                    </span>
+                    <strong>{s.step}</strong>
+                    <time>{s.time}</time>
+                  </button>
+                  {i < LAST && <span className="link-line" aria-hidden="true"><i className={i < stage ? "full" : run ? "run" : ""} /></span>}
+                </li>
+              );
+            })}
+          </ol>
           <p className="ticket-note" aria-live={auto ? "off" : "polite"}>{now.note}</p>
-          <div className="steps" role="group" aria-label="Move the sample ticket along">
-            {STAGES.map((s, i) => (
-              <button key={s.step} type="button" aria-pressed={i === stage} data-done={i <= stage} onClick={() => { setAuto(false); setStage(i); }}>
-                {s.step}
-              </button>
-            ))}
-          </div>
           <div className="ticket-foot">
-            <span>Sample ticket</span>
+            <span className="temp">Lobby <b>{now.temp}°</b><i>Sample ticket</i></span>
             {state === "live" && (
               <button type="button" onClick={() => setPaused(!paused)}>{paused ? "Start the air" : "Pause the air"}</button>
             )}
