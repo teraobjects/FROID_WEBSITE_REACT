@@ -1,49 +1,41 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+
+const LINKS = [
+  ["/solutions", "Froid"],
+  ["/mainman", "MainMan"],
+  ["/customers", "Customers"],
+];
 
 export default function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const { key } = useLocation();
+  const [openAt, setOpenAt] = useState(null);
+  const open = openAt === key; // navigating closes the menu
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === "Escape" && setOpenAt(null);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
     <header className="topbar">
-      <div className="container nav">
-        <img
-          src="/assets/froid-logo-large.png"
-          alt="Froid"
-          className="logo"
-        />
-
-        {/* Desktop Nav */}
-        <nav className="nav-links">
-          <a href="/">HOME</a>
-          <a href="/#about">ABOUT</a>
-          <a href="/solutions">SOLUTIONS</a>
-          <a href="/customers">CUSTOMERS</a>
+      <div className="wrap topbar-in">
+        <Link to="/" className="brand">
+          <img src="/media/froid-colour.webp" alt="Froid home" width="640" height="227" />
+        </Link>
+        <button className="menu-btn" type="button" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpenAt(open ? null : key)}>
+          {open ? "Close" : "Menu"}
+        </button>
+        <nav id="site-nav" className={open ? "nav is-open" : "nav"} aria-label="Main">
+          {LINKS.map(([to, label]) => (
+            <NavLink key={to} to={to}>{label}</NavLink>
+          ))}
+          <Link to="/#about">About</Link>
+          <Link to={{ hash: "#contact" }}>Contact</Link>
+          <Link to="/demo" className="btn btn-blue">Schedule a demo</Link>
         </nav>
-
-        <a className="btn btn-light desktop-btn" href="#contact">
-          CONTACT US
-        </a>
-
-        {/* Hamburger */}
-        <div
-          className={`hamburger ${menuOpen ? "active" : ""}`}
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-      </div>
-
-      {/* Mobile Menu */}
-      <div className={`mobile-menu ${menuOpen ? "open" : ""}`}>
-        <a href="/" onClick={() => setMenuOpen(false)}>HOME</a>
-        <a href="/#about" onClick={() => setMenuOpen(false)}>ABOUT</a>
-        <a href="/solutions" onClick={() => setMenuOpen(false)}>SOLUTIONS</a>
-        <a href="/customers" onClick={() => setMenuOpen(false)}>CUSTOMERS</a>
-        <a className="btn btn-light" href="#contact">
-          CONTACT US
-        </a>
       </div>
     </header>
   );

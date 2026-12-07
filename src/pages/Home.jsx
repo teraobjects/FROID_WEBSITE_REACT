@@ -1,192 +1,90 @@
-import { useEffect } from "react";
-import Header from "../components/Header";
-import Footer from "../components/Footer";
+import { Link } from "react-router-dom";
+import Hero from "../components/Hero";
+import TryIt from "../components/TryIt";
+import Film from "../components/Film";
 import CTA from "../components/CTA";
+import usePageTitle from "../components/usePageTitle";
+
+const PLACES = [
+  ["In the office", "See the whole day before the phone rings.", ["Service tickets by status, engineer and customer", "Live map of engineers and open tickets", "AMC and warranty visits scheduled for you", "Overdue work, payments and parts in one list"]],
+  ["On site", "Everything the engineer needs is on the phone.", ["Works offline", "Scan a QR code to create a ticket", "Photos, notes and GPS-stamped addresses", "Work hours, travel hours and spares used"]],
+  ["With the customer", "Finish the job while you are still there.", ["Signature captured on the phone", "Detailed PDF service report", "Service and spares quotes", "WhatsApp integration and job ratings"]],
+];
 
 export default function Home() {
-
-  /* ================= PAGE LOAD ANIMATION ================= */
-  useEffect(() => {
-    document.body.classList.add("page-loaded");
-
-    return () => {
-      document.body.classList.remove("page-loaded");
-    };
-  }, []);
-
-  /* ================= COUNTER ANIMATION ================= */
-  useEffect(() => {
-    const counters = document.querySelectorAll(".counter");
-
-    counters.forEach(counter => {
-      const target = +counter.getAttribute("data-target");
-      let current = 0;
-      const speed = 100;
-
-      const updateCounter = () => {
-        const increment = target / speed;
-
-        if (current < target) {
-          current += increment;
-          counter.innerText = Math.ceil(current);
-          setTimeout(updateCounter, 20);
-        } else {
-          counter.innerText = target;
-        }
-      };
-
-      updateCounter();
-    });
-  }, []);
-
+  usePageTitle("Froid | Field service app by TeraObjects");
   return (
     <>
-      <Header />
+      <Hero />
 
-      <div className="page">
-
-        {/* ================= HERO ================= */}
-        <section id="home" className="hero">
-          <div className="hero-bg" />
-
-          <div className="container hero-wrapper">
-            <div className="hero-content">
-              <h1>
-                one-stop app for <br />
-                <span className="highlight">hassle-free service</span>
-              </h1>
-            </div>
+      <section className="band">
+        <div className="wrap mess">
+          <div>
+            <h2>A service department can’t run on WhatsApp groups, spreadsheets and paper.</h2>
+            <p className="lead">Breakdowns get missed. AMC and warranty dates pass. Nobody knows which spare went where. Froid keeps the record in one place, so the next visit starts where the last one ended.</p>
           </div>
+          <img src="/media/paper.webp" alt="A technician holding a thick stack of paper reports" width="475" height="605" loading="lazy" />
+        </div>
+      </section>
 
-          <div className="hero-icons-container">
-            {/* Center Woman */}
-            <div className="hero-woman">
-              <img
-                src="assets/women_landing_page.png"
-                alt="Woman using phone"
-              />
-            </div>
+      <TryIt />
 
-            {/* Floating Icons */}
-            <div className="hero-float-icons">
-              {/* LEFT */}
-              <img src="assets/setting.png" className="float-icon left one" alt="" />
-              <img src="assets/Group 11.png" className="float-icon left two" alt="" />
-              <img src="assets/Group 9.png" className="float-icon left three" alt="" />
-
-              {/* RIGHT */}
-              <img src="assets/shake.png" className="float-icon right one" alt="" />
-              <img src="assets/refresh.png" className="float-icon right two" alt="" />
-              <img src="assets/setting.png" className="float-icon right three" alt="" />
-            </div>
-
-            {/* Connecting Lines */}
-            <svg
-              className="icon-connections"
-              width="100%"
-              height="100%"
-              preserveAspectRatio="none"
-            >
-              <line x1="8%" y1="15%" x2="12%" y2="28%" stroke="white" strokeWidth="2" opacity="0.4" />
-              <line x1="12%" y1="28%" x2="10%" y2="50%" stroke="white" strokeWidth="2" opacity="0.4" />
-              <line x1="88%" y1="18%" x2="90%" y2="35%" stroke="white" strokeWidth="2" opacity="0.4" />
-              <line x1="90%" y1="35%" x2="86%" y2="55%" stroke="white" strokeWidth="2" opacity="0.4" />
-            </svg>
+      <section className="band">
+        <div className="wrap places">
+          <div className="places-head">
+            <h2>One ticket, three places.</h2>
+            <Link to="/solutions" className="btn btn-blue">See all Froid features</Link>
           </div>
-        </section>
-
-        {/* ================= STATS ================= */}
-        <section className="stats">
-          <div className="container stats-grid">
-            <div className="stat">
-              <div className="stat-value counter" data-target="7">0</div>
-              <div className="stat-label">clients</div>
-            </div>
-
-            <div className="stat">
-              <div className="stat-value counter" data-target="2772">0</div>
-              <div className="stat-label">no of machines</div>
-            </div>
-
-            <div className="stat">
-              <div className="stat-value counter" data-target="151">0</div>
-              <div className="stat-label">users</div>
-            </div>
-          </div>
-        </section>
-
-        {/* ================= KEY BENEFITS ================= */}
-        <section id="solutions" className="section">
-          <div className="container">
-            <h2 className="section-title">key benefits</h2>
-
-            <div className="benefits-icons">
-              <div className="benefit">
-                <img src="assets/rocket-icon.png" alt="AI Driven" />
-                <p>ai driven</p>
-                <small>smart solutions. simple results.</small>
+          <div>
+            {PLACES.map(([where, line, items]) => (
+              <div className="place" key={where}>
+                <h3>{where}</h3>
+                <div>
+                  <p>{line}</p>
+                  <ul>{items.map((i) => <li key={i}>{i}</li>)}</ul>
+                </div>
               </div>
-
-              <div className="benefit">
-                <img src="assets/group 1.png" alt="UX" />
-                <p>seamless user experience</p>
-                <small>fast and seamless.</small>
-              </div>
-
-              <div className="benefit">
-                <img src="assets/resize-icon.png" alt="Efficiency" />
-                <p>operational efficiency</p>
-                <small>we handle it all.</small>
-              </div>
-
-              <div className="benefit">
-                <img src="assets/security-icon.png" alt="Security" />
-                <p>streamline processes</p>
-                <small>feature-rich & budget-friendly.</small>
-              </div>
-            </div>
+            ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* ================= SOLUTION ================= */}
-        <section className="section light">
-          <div className="container solution">
-            <h2 className="section-title">our solution</h2>
-            <p className="section-subtitle">
-              innovative solution tailored to elevate your business
-            </p>
-
-            <div className="solution-content">
-              <img src="assets/service-image.png" alt="Service" className="solution-img" />
-              <a href="/solutions" className="btn btn-light solution-btn">
-                SOLUTIONS
-              </a>
-            </div>
+      <section className="band films-band">
+        <div className="wrap">
+          <h2>Watch Froid at work.</h2>
+          <div className="films">
+            <Film id="tRRjtDr73FA" title="The complete Froid tour" length="2 min 25 s" poster={(
+              <span className="poster">
+                <img src="/assets/froid-logo.png" alt="" />
+                <span>Every engineer. Every ticket. Every customer.</span>
+              </span>
+            )} />
+            <Film id="jJK7uTJYAzQ" title="Service sells machines" length="1 min 24 s" />
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* ================= ABOUT ================= */}
-        <section id="about" className="section about">
-          <div className="container about-grid">
-            <div>
-              <h2 className="section-title">about us</h2>
-              <ul className="about-list">
-                <li>technology-driven solutions for manufacturing</li>
-                <li>ai powered next-gen field service apps</li>
-                <li>enhancing operational efficiency digitally</li>
-              </ul>
-            </div>
-
-            <div className="about-img-wra">
-              <img src="assets/contact-image.png" alt="Team" className="about-img" />
-            </div>
+      <section className="mm-strip">
+        <div className="wrap">
+          <img src="/media/mainman.webp" alt="MainMan, plant and facility maintenance" width="1080" height="248" loading="lazy" />
+          <div>
+            <h2>Maintaining your own plant?</h2>
+            <p>MainMan is our maintenance app for factories and facilities.</p>
+            <Link to="/mainman" className="link">Meet MainMan</Link>
           </div>
-        </section>
+        </div>
+      </section>
 
-      </div>
+      <section id="about" className="about">
+        <img src="/media/site-team.webp" alt="Two engineers checking a tablet beside outdoor AC units" width="1440" height="720" loading="lazy" />
+        <div className="about-copy">
+          <h2>Made by TeraObjects in Kerala.</h2>
+          <p>We build technology for manufacturing and AI-powered field service apps. The aim is simple: help service and maintenance teams do more of the work and less of the paperwork.</p>
+          <p>In Singapore, talk to One Click Solutions.</p>
+        </div>
+      </section>
 
       <CTA />
-      <Footer />
     </>
   );
 }

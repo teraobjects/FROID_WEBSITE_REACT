@@ -1,119 +1,68 @@
-import Header from "../components/Header";
-import Footer from "../components/Footer";
+import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import usePageTitle from "../components/usePageTitle";
+
+const EXPECT = [
+  ["A walkthrough of your work", "We tailor the demo to your business and the jobs you handle."],
+  ["Live questions and answers", "Ask our product experts anything as we go."],
+  ["Help getting started", "Learn what a good setup looks like and how to begin quickly."],
+  ["No commitment", "Look around with no pressure or obligation."],
+];
+const ENDPOINT = "https://api.web3forms.com/submit";
 
 export default function Demo() {
+  usePageTitle("Schedule a demo | Froid");
+  const [params] = useSearchParams();
+  const product = params.get("product") === "MainMan" ? "MainMan" : "Froid";
+  const [status, setStatus] = useState("idle");
+
+  async function submit(e) {
+    e.preventDefault();
+    const body = new FormData(e.currentTarget);
+    setStatus("sending");
+    try {
+      const res = await fetch(ENDPOINT, { method: "POST", headers: { Accept: "application/json" }, body });
+      const data = await res.json();
+      setStatus(res.ok && data.success ? "sent" : "error");
+    } catch {
+      setStatus("error");
+    }
+  }
+
   return (
-    <>
-      {/* ================= HEADER ================= */}
-      <Header />
+    <section className="demo">
+      <div className="wrap demo-in">
+        <div className="demo-intro">
+          <h1>Schedule a demo</h1>
+          <p className="lead">Tell us a little about your team and we will get in touch to set a time.</p>
+        </div>
 
-      {/* ================= MAIN (OFFSET FOR FIXED HEADER) ================= */}
-      <main className="page-wrapper">
-
-        {/* ================= HERO ================= */}
-        <section className="demo-hero">
-          <h1>Schedule A Demo</h1>
-          <p>
-            see how our platform can transform your business.
-            schedule a personalized demo with our team and
-            discover the features that matter most to you.
-          </p>
-        </section>
-
-        {/* ================= CONTENT ================= */}
-        <section className="demo-content">
-          <div className="container">
-            <div className="demo-grid">
-
-              {/* LEFT SIDE */}
-              <div className="demo-expectations">
-                <h2>what to expect</h2>
-
-                <div className="expectation-item">
-                  <span className="check">✓</span>
-                  <div>
-                    <h4>personalized walkthrough</h4>
-                    <p>
-                      a customized demo tailored to your specific
-                      business needs and use cases.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="expectation-item">
-                  <span className="check">✓</span>
-                  <div>
-                    <h4>live Q&A session</h4>
-                    <p>
-                      Ask questions and get real-time answers
-                      from our product experts.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="expectation-item">
-                  <span className="check">✓</span>
-                  <div>
-                    <h4>implementation Guidance</h4>
-                    <p>
-                      learn best practices and how to get started quickly.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="expectation-item">
-                  <span className="check">✓</span>
-                  <div>
-                    <h4>no commitment required</h4>
-                    <p>
-                      explore the platform with no pressure or obligations.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* FORM */}
-              <form
-                className="demo-form"
-                action="https://api.web3forms.com/submit"
-                method="POST"
-              >
-                <input type="hidden" name="access_key" value="002ab0c6-8577-43f7-b66f-cf354cb8d35e" />
-                <input type="hidden" name="subject" value="New Demo Request - Froid" />
-
-                <input type="text" name="First Name" placeholder="Name *" required />
-                <input type="email" name="Email" placeholder="Work Email *" required />
-                <input type="text" name="Company" placeholder="Company Name " />
-                <input type="tel" name="Phone" placeholder="Phone Number *" required/>
-                {/* <input type="text" name="Job Title" placeholder="Job Title" /> */}
-
-                {/* <select name="Company Size">
-                  <option value="">Select company size</option>
-                  <option>1–10</option>
-                  <option>11–50</option>
-                  <option>51–200</option>
-                  <option>201–500</option>
-                  <option>500+</option>
-                </select> */}
-
-                <textarea
-                  name="Message"
-                  placeholder="Tell us about your needs"
-                />
-
-                <button type="submit" className="form-submit">
-                  Request Demo
-                </button>
-              </form>
-
-            </div>
+        {status === "sent" ? (
+          <div className="form" role="status">
+            <h2>Request sent.</h2>
+            <p>Thank you. We will contact you to arrange your {product} demo.</p>
           </div>
-        </section>
+        ) : (
+          <form className="form" action={ENDPOINT} method="POST" onSubmit={submit}>
+            <input type="hidden" name="access_key" value="002ab0c6-8577-43f7-b66f-cf354cb8d35e" />
+            <input type="hidden" name="subject" value={`New Demo Request - ${product}`} />
+            <p className="form-note">All fields are required unless marked optional.</p>
+            <label>Name<input type="text" name="First Name" autoComplete="name" required /></label>
+            <label>Work email<input type="email" name="Email" autoComplete="email" required /></label>
+            <label>Phone number<input type="tel" name="Phone" autoComplete="tel" required /></label>
+            <label>Company (optional)<input type="text" name="Company" autoComplete="organization" /></label>
+            <label>What do you need? (optional)<textarea name="Message" rows="4" /></label>
+            {status === "error" && (
+              <p className="form-error" role="alert">Your request wasn’t sent. Check your connection and try again, or email <a href="mailto:sales@teraobjects.com">sales@teraobjects.com</a>.</p>
+            )}
+            <button type="submit" className="btn btn-blue" disabled={status === "sending"}>{status === "sending" ? "Sending…" : `Request ${product} demo`}</button>
+          </form>
+        )}
 
-      </main>
-
-      {/* ================= FOOTER ================= */}
-      <Footer />
-    </>
+        <dl className="expect">
+          {EXPECT.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
+        </dl>
+      </div>
+    </section>
   );
 }
