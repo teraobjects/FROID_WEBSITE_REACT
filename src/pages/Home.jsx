@@ -2,9 +2,11 @@ import { Link } from "react-router-dom";
 import Hero from "../components/Hero";
 import TryIt from "../components/TryIt";
 import Film from "../components/Film";
+import TextReveal from "../components/TextReveal";
+import Ticker from "../components/Ticker";
+import Clients from "../components/Clients";
 import CTA from "../components/CTA";
 import WebinarPromo from "../components/WebinarPromo";
-import usePageTitle from "../components/usePageTitle";
 
 const PLACES = [
   ["In the office", "See the whole day before the phone rings.", ["Service tickets by status, engineer and customer", "Live map of engineers and open tickets", "AMC and warranty visits scheduled for you", "Overdue work, payments and parts in one list"]],
@@ -13,7 +15,6 @@ const PLACES = [
 ];
 
 export default function Home() {
-  usePageTitle("Froid | Field service app by TeraObjects");
   return (
     <>
       <Hero />
@@ -23,7 +24,7 @@ export default function Home() {
       <section className="band">
         <div className="wrap mess">
           <div>
-            <h2>A service department can’t run on WhatsApp groups, spreadsheets and paper.</h2>
+            <TextReveal>A service department can’t run on WhatsApp groups, spreadsheets and paper.</TextReveal>
             <p className="lead">Breakdowns get missed. AMC and warranty dates pass. Nobody knows which spare went where. Froid keeps the record in one place, so the next visit starts where the last one ended.</p>
           </div>
           <img src="/media/paper.webp" alt="A technician holding a thick stack of paper reports" width="475" height="605" loading="lazy" />
@@ -67,6 +68,8 @@ export default function Home() {
         </div>
       </section>
 
+      <Ticker words={["Tickets", "Engineers", "Contracts", "Spares", "Reports"]} />
+
       <section className="mm-strip">
         <div className="wrap">
           <img src="/media/mainman.webp" alt="MainMan, plant and facility maintenance" width="1080" height="248" loading="lazy" />
@@ -78,7 +81,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="about" className="about">
+      <div id="about">
+      <section className="about">
         <img src="/media/site-team.webp" alt="Two engineers checking a tablet beside outdoor AC units" width="1440" height="720" loading="lazy" />
         <div className="about-copy">
           <h2>Made by TeraObjects in Kerala.</h2>
@@ -86,6 +90,8 @@ export default function Home() {
           <p>In Singapore, talk to One Click Solutions.</p>
         </div>
       </section>
+      <Clients />
+      </div>
 
       <CTA />
     </>

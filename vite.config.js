@@ -1,34 +1,37 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { PAGES, SITE } from './src/seo.js'
 
-// WhatsApp and social apps don't run scripts, so the webinar link gets its own
-// HTML file with the right title, text and picture for the preview.
-function webinarPreview() {
-  const title = 'Your business is making money. But how much is it silently losing?'
-  const text = 'Live webinar with Dr. Hema Kumar. Tuesday, 22 December 2026, 4:00 PM IST, 30 minutes.'
+// Social apps don't run scripts and search engines read the raw HTML first, so
+// each page gets its own HTML file with its title, text and preview picture.
+function pageFiles() {
   return {
-    name: 'webinar-preview',
+    name: 'page-files',
     apply: 'build',
     closeBundle() {
-      const html = readFileSync('dist/index.html', 'utf8')
-        .replace(/<title>.*<\/title>/, `<title>${title}</title>
+      const base = readFileSync('dist/index.html', 'utf8')
+      for (const [path, [title, text]] of Object.entries(PAGES)) {
+        const image = path === '/webinar' ? 'webinar-poster.jpg' : 'share.png'
+        const html = base
+          .replace(/<title>.*<\/title>/, `<title>${title}</title>
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://teraobjects.com/webinar/" />
+    <meta property="og:site_name" content="TeraObjects" />
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${text}" />
-    <meta property="og:image" content="https://teraobjects.com/media/webinar-poster.jpg" />
-    <meta property="og:image:width" content="1199" />
-    <meta property="og:image:height" content="1312" />
+    <meta property="og:image" content="${SITE}/media/${image}" />
     <meta name="twitter:card" content="summary_large_image" />`)
-        .replace(/(<meta name="description" content=")[^"]*/, `$1${text}`)
-      mkdirSync('dist/webinar', { recursive: true })
-      writeFileSync('dist/webinar/index.html', html)
+          .replace(/(<meta name="description" content=")[^"]*/, `$1${text}`)
+        mkdirSync(`dist${path}`, { recursive: true })
+        writeFileSync(`dist${path}/index.html`, html)
+      }
+      const urls = Object.keys(PAGES).map((path) => `  <url><loc>${SITE}${path}</loc></url>`).join('\n')
+      writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)
     },
   }
 }
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), webinarPreview()],
+  plugins: [react(), pageFiles()],
 })

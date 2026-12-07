@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import Drips from "../components/Drips";
+import ScrollProgress from "../components/ScrollProgress";
 import LeakCheck from "../components/LeakCheck";
-import usePageTitle from "../components/usePageTitle";
 import { sendForm } from "../sendForm";
 import { WEBINAR, ended, source } from "../webinar";
 
@@ -35,7 +35,6 @@ function Register({ engineers }) {
 }
 
 export default function Webinar() {
-  usePageTitle("Live webinar: how much is your business silently losing? | Tera Objects");
   const [team, setTeam] = useState(null);
   const join = { href: WEBINAR.linkedin, target: "_blank", rel: "noreferrer" };
 
@@ -46,6 +45,7 @@ export default function Webinar() {
           <Link to="/" className="brand"><img src="/media/teraobjects.svg" alt="Tera Objects home" width="668" height="457" /></Link>
           <a className="btn btn-blue" href="#register">{ended ? "Next webinar" : "Register now"}</a>
         </div>
+        <ScrollProgress />
       </header>
 
       <main id="main" tabIndex={-1} className="webinar">

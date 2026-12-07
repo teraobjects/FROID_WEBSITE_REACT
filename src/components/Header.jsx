@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { ended } from "../webinar";
+import ScrollProgress from "./ScrollProgress";
 
 const LINKS = [
   ["/solutions", "Froid"],
@@ -39,6 +40,7 @@ export default function Header() {
           <Link to="/demo" className="btn btn-blue">Schedule a demo</Link>
         </nav>
       </div>
+      <ScrollProgress />
     </header>
   );
 }

@@ -39,7 +39,7 @@ Work that is run today through WhatsApp groups, Google or Excel sheets and paper
 - Brochures, product videos on the Terarobots India YouTube channel, app screenshots and photos in `public/assets`.
 - Countries on the existing customers page: India, Saudi Arabia, Nepal, Singapore.
 - The old figures (7 clients, 2,772 machines, 151 users) are out of date. Do not publish them.
-- No testimonials, customer names, prices or benchmarks have been supplied. Do not invent them.
+- Client logos supplied by the user (2026-12-07): Cornier Projects and Technologies, Spark Elevators, Dan Aire, Ageless, Falco. They use the apps. No testimonials, prices or benchmarks have been supplied. Do not invent them.
 - Singapore address stays as on the original site: 57 Genting Lane, #04-00 Gani Building, Singapore 349564.
 
 ## Product Principles

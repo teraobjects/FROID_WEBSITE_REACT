@@ -68,7 +68,7 @@ h1 + .lead, h2 + .lead { margin-top: 1.5rem; }
 .hero .ticket { transform: translateY(calc(var(--p, 0) * -88px)); }
 .hero h1 { text-shadow: 0 2px 28px rgb(2 0 36 / 0.5); }
 .hero-copy p { max-width: 33em; margin: 1.4rem 0 1.8rem; font-size: clamp(1.0625rem, 1.35vw, 1.2rem); text-wrap: pretty; }
-.ticket { flex: none; width: 392px; padding: 1.35rem; background: #fff; color: var(--ink); border-radius: 16px; box-shadow: 0 24px 48px -16px rgb(2 0 36 / 0.5); }
+.ticket { position: relative; flex: none; width: 392px; padding: 1.35rem; background: #fff; color: var(--ink); border-radius: 16px; box-shadow: 0 24px 48px -16px rgb(2 0 36 / 0.5); }
 .ticket-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; }
 .ticket h2 { font-size: 1.0625rem; line-height: 1.3; letter-spacing: -0.01em; font-stretch: 105%; font-weight: 700; }
 .status { flex: none; padding: 0.2rem 0.7rem; border-radius: 999px; font-size: 0.875rem; font-weight: 640; background: var(--gold); color: var(--navy); transition: background-color 0.6s var(--out), color 0.6s var(--out); }
@@ -190,7 +190,8 @@ h1 + .lead, h2 + .lead { margin-top: 1.5rem; }
 .film-frame button:hover .play { background: #fff; }
 .film figcaption { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.8rem; font-variant-numeric: tabular-nums; }
 
-.mm-strip { padding-bottom: var(--gap); }
+.mm-strip { padding-block: 0 var(--gap); }
+.ticker + .mm-strip { padding-top: var(--gap); }
 .mm-strip .wrap { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2rem clamp(2rem, 6vw, 6rem); }
 .mm-strip img { width: min(100%, 560px); }
 .mm-strip h2 { font-size: clamp(1.5rem, 2.2vw, 2rem); margin-bottom: 0.5rem; }
@@ -348,6 +349,46 @@ h1 + .lead, h2 + .lead { margin-top: 1.5rem; }
 .top-live:hover { background: var(--navy); color: #fff; }
 .topbar .nav { margin-left: auto; margin-right: 0.75rem; }
 
+/* Motion components (ported from Magic UI and React Bits) */
+.scroll-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+.marquee { display: flex; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.marquee-track { display: flex; flex: none; align-items: center; justify-content: space-around; gap: var(--mgap, clamp(3rem, 6vw, 6rem)); min-width: 100%; padding-right: var(--mgap, clamp(3rem, 6vw, 6rem)); animation: marquee var(--dur, 40s) linear infinite; }
+.marquee-set { display: contents; }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-100%); } }
+.reveal span { opacity: clamp(0.2, calc(var(--p, 1) * var(--n) - var(--i) + 0.2), 1); }
+.beam { position: absolute; inset: 0; border: 1.5px solid transparent; border-radius: inherit; pointer-events: none; mask-clip: padding-box, border-box; mask-composite: intersect; mask-image: linear-gradient(transparent, transparent), linear-gradient(#000, #000); }
+.beam::after { content: ""; position: absolute; width: var(--beam-size); aspect-ratio: 1; background: linear-gradient(to left, var(--gold), var(--blue), transparent); offset-anchor: 90% 50%; offset-path: rect(0 auto auto 0 round 16px); animation: beam var(--beam-time) linear infinite; }
+@keyframes beam { to { offset-distance: 100%; } }
+.spot { position: relative; isolation: isolate; }
+@media (hover: hover) {
+  .spot::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(41 91 206 / 0.1), transparent 70%); opacity: 0; transition: opacity 0.4s var(--out); pointer-events: none; }
+  .spot:hover::before { opacity: 1; }
+}
+.ticker { overflow: hidden; background: var(--navy); color: #fff; padding-block: clamp(1.25rem, 2.5vw, 2.25rem); }
+.ticker-track { display: flex; width: max-content; will-change: transform; }
+.ticker-set { display: flex; flex: none; align-items: center; }
+.ticker-set span { display: flex; align-items: center; padding-right: 0.35em; font-size: clamp(3rem, 9vw, 8rem); font-weight: 780; font-stretch: 116%; letter-spacing: -0.03em; line-height: 1.1; }
+.ticker-set i { width: 0.22em; height: 0.22em; margin-left: 0.4em; border-radius: 50%; background: var(--gold); }
+.clients { padding-block: clamp(3.5rem, 6vw, 5.5rem); overflow: hidden; }
+.clients-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 1rem clamp(2rem, 6vw, 6rem); margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+.clients-head h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); }
+.clients-head .lead { margin: 0; }
+.client { display: flex; align-items: center; height: 80px; }
+.client img { width: auto; max-width: none; height: var(--h); }
+@media (hover: hover) {
+  .client img { filter: grayscale(1); opacity: 0.7; transition: filter 0.3s var(--out), opacity 0.3s var(--out); }
+  .client:hover img { filter: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee { mask-image: none; }
+  .marquee-track { flex-wrap: wrap; justify-content: center; gap: 2rem 3rem; min-width: 0; padding: 0 var(--pad); animation: none; }
+  .marquee-track:nth-child(2), .marquee-set[aria-hidden] { display: none; }
+  .beam { display: none; }
+  .ticker-track { width: auto; overflow: hidden; }
+  .ticker-set:nth-child(n + 2) { display: none; }
+}
+
 /* Close and footer */
 .close { background: var(--navy) url("/media/ink-navy.webp") left top / cover; color: #fff; padding-block: clamp(5rem, 11vw, 10rem); }
 .close-2 { background-image: url("/media/ink-navy-2.webp"); }
@@ -401,6 +442,7 @@ h1 + .lead, h2 + .lead { margin-top: 1.5rem; }
   .promo-copy { padding-bottom: 1.5rem; }
   .promo img { width: 240px; height: 260px; margin: 0 auto; }
   .promo-lead img { width: auto; height: 340px; }
+  .clients-head { grid-template-columns: minmax(0, 1fr); }
   .web-hero-in, .leak, .web-end { grid-template-columns: minmax(0, 1fr); }
   .web-hero-in { min-height: 0; gap: 0; }
   .web-copy { padding-block: 2.25rem 1.5rem; }
