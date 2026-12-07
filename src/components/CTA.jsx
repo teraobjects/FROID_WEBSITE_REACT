@@ -1,13 +1,17 @@
+import { Link } from "react-router-dom";
+
 export default function CTA({
-  heading = "Ready to transform the way your operations perform?",
-  buttonText = "SCHEDULE A DEMO",
-  buttonLink = "/demo",
+  heading = "See Froid run one of your own jobs.",
+  children = "Bring a typical service call. We will take it from ticket to signed report with you.",
+  to = "/demo",
+  ink = 1, // which marbled still sits behind it
 }) {
   return (
-    <section className="cta-section">
-      <div className="cta-inner container">
-        <h3>{heading}</h3>
-        <a href={buttonLink} className="cta-btn">{buttonText}</a>
+    <section className={`close close-${ink}`}>
+      <div className="wrap">
+        <h2>{heading}</h2>
+        <p>{children}</p>
+        <Link to={to} className="btn btn-gold">Schedule a demo</Link>
       </div>
     </section>
   );

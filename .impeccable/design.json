@@ -1,0 +1,478 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T07:10:17.397Z",
+  "title": "Design System: Froid",
+  "extensions": {
+    "colorMeta": {
+      "blue": {
+        "role": "primary",
+        "displayName": "Royal Blue",
+        "canonical": "#295bce",
+        "tonalRamp": [
+          "oklch(15% 0.084 263)",
+          "oklch(27% 0.131 263)",
+          "oklch(38% 0.168 263)",
+          "oklch(50% 0.186 263)",
+          "oklch(61% 0.186 263)",
+          "oklch(73% 0.159 263)",
+          "oklch(84% 0.103 263)",
+          "oklch(95% 0.037 263)"
+        ]
+      },
+      "blue-deep": {
+        "role": "primary",
+        "displayName": "Deep Royal",
+        "canonical": "#1e40af",
+        "tonalRamp": [
+          "oklch(15% 0.081 266)",
+          "oklch(27% 0.127 266)",
+          "oklch(38% 0.163 266)",
+          "oklch(50% 0.181 266)",
+          "oklch(61% 0.181 266)",
+          "oklch(73% 0.154 266)",
+          "oklch(84% 0.099 266)",
+          "oklch(95% 0.036 266)"
+        ]
+      },
+      "gold": {
+        "role": "secondary",
+        "displayName": "Warm Yellow",
+        "canonical": "#ffc400",
+        "tonalRamp": [
+          "oklch(15% 0.078 87)",
+          "oklch(27% 0.122 87)",
+          "oklch(38% 0.156 87)",
+          "oklch(50% 0.174 87)",
+          "oklch(61% 0.174 87)",
+          "oklch(73% 0.148 87)",
+          "oklch(84% 0.096 87)",
+          "oklch(95% 0.035 87)"
+        ]
+      },
+      "navy": {
+        "role": "neutral",
+        "displayName": "Night Navy",
+        "canonical": "#020024",
+        "tonalRamp": [
+          "oklch(15% 0.036 271)",
+          "oklch(27% 0.055 271)",
+          "oklch(38% 0.071 271)",
+          "oklch(50% 0.079 271)",
+          "oklch(61% 0.079 271)",
+          "oklch(73% 0.067 271)",
+          "oklch(84% 0.043 271)",
+          "oklch(95% 0.016 271)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink Navy",
+        "canonical": "#0b0b3b",
+        "tonalRamp": [
+          "oklch(15% 0.040 274)",
+          "oklch(27% 0.062 274)",
+          "oklch(38% 0.080 274)",
+          "oklch(50% 0.089 274)",
+          "oklch(61% 0.089 274)",
+          "oklch(73% 0.076 274)",
+          "oklch(84% 0.049 274)",
+          "oklch(95% 0.018 274)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#3b3f66",
+        "tonalRamp": [
+          "oklch(15% 0.030 278)",
+          "oklch(27% 0.047 278)",
+          "oklch(38% 0.060 278)",
+          "oklch(50% 0.066 278)",
+          "oklch(61% 0.066 278)",
+          "oklch(73% 0.056 278)",
+          "oklch(84% 0.037 278)",
+          "oklch(95% 0.013 278)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(27% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(50% 0.000 0)",
+          "oklch(61% 0.000 0)",
+          "oklch(73% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Frost Line",
+        "canonical": "#cdd8f2",
+        "tonalRamp": [
+          "oklch(15% 0.017 267)",
+          "oklch(27% 0.026 267)",
+          "oklch(38% 0.034 267)",
+          "oklch(50% 0.038 267)",
+          "oklch(61% 0.038 267)",
+          "oklch(73% 0.032 267)",
+          "oklch(84% 0.021 267)",
+          "oklch(95% 0.008 267)"
+        ]
+      },
+      "tint-section": {
+        "role": "neutral",
+        "displayName": "Ice Section",
+        "canonical": "#eaf0fc",
+        "tonalRamp": [
+          "oklch(15% 0.008 264)",
+          "oklch(27% 0.012 264)",
+          "oklch(38% 0.016 264)",
+          "oklch(50% 0.017 264)",
+          "oklch(61% 0.017 264)",
+          "oklch(73% 0.015 264)",
+          "oklch(84% 0.010 264)",
+          "oklch(95% 0.003 264)"
+        ]
+      },
+      "tint-screen": {
+        "role": "neutral",
+        "displayName": "Ice Screen",
+        "canonical": "#f3f7ff",
+        "tonalRamp": [
+          "oklch(15% 0.005 265)",
+          "oklch(27% 0.008 265)",
+          "oklch(38% 0.010 265)",
+          "oklch(50% 0.011 265)",
+          "oklch(61% 0.011 265)",
+          "oklch(73% 0.010 265)",
+          "oklch(84% 0.006 265)",
+          "oklch(95% 0.002 265)"
+        ]
+      },
+      "tint-step": {
+        "role": "neutral",
+        "displayName": "Ice Segment",
+        "canonical": "#e6edfb",
+        "tonalRamp": [
+          "oklch(15% 0.009 264)",
+          "oklch(27% 0.014 264)",
+          "oklch(38% 0.018 264)",
+          "oklch(50% 0.020 264)",
+          "oklch(61% 0.020 264)",
+          "oklch(73% 0.017 264)",
+          "oklch(84% 0.011 264)",
+          "oklch(95% 0.004 264)"
+        ]
+      },
+      "tint-choice": {
+        "role": "neutral",
+        "displayName": "Ice Choice",
+        "canonical": "#c9d8f8",
+        "tonalRamp": [
+          "oklch(15% 0.021 265)",
+          "oklch(27% 0.033 265)",
+          "oklch(38% 0.042 265)",
+          "oklch(50% 0.047 265)",
+          "oklch(61% 0.047 265)",
+          "oklch(73% 0.040 265)",
+          "oklch(84% 0.026 265)",
+          "oklch(95% 0.009 265)"
+        ]
+      },
+      "tint-done": {
+        "role": "neutral",
+        "displayName": "Ice Done",
+        "canonical": "#c3d3f7",
+        "tonalRamp": [
+          "oklch(15% 0.024 266)",
+          "oklch(27% 0.037 266)",
+          "oklch(38% 0.048 266)",
+          "oklch(50% 0.053 266)",
+          "oklch(61% 0.053 266)",
+          "oklch(73% 0.045 266)",
+          "oklch(84% 0.029 266)",
+          "oklch(95% 0.011 266)"
+        ]
+      },
+      "tint-hover": {
+        "role": "neutral",
+        "displayName": "Ice Hover",
+        "canonical": "#aec3f3",
+        "tonalRamp": [
+          "oklch(15% 0.032 266)",
+          "oklch(27% 0.050 266)",
+          "oklch(38% 0.065 266)",
+          "oklch(50% 0.072 266)",
+          "oklch(61% 0.072 266)",
+          "oklch(73% 0.061 266)",
+          "oklch(84% 0.039 266)",
+          "oklch(95% 0.014 266)"
+        ]
+      },
+      "field-border": {
+        "role": "neutral",
+        "displayName": "Field Border",
+        "canonical": "#6d7aa8",
+        "tonalRamp": [
+          "oklch(15% 0.033 272)",
+          "oklch(27% 0.051 272)",
+          "oklch(38% 0.065 272)",
+          "oklch(50% 0.072 272)",
+          "oklch(61% 0.072 272)",
+          "oklch(73% 0.062 272)",
+          "oklch(84% 0.040 272)",
+          "oklch(95% 0.014 272)"
+        ]
+      },
+      "notice": {
+        "role": "neutral",
+        "displayName": "Pale Notice",
+        "canonical": "#fff0bd",
+        "tonalRamp": [
+          "oklch(15% 0.030 94)",
+          "oklch(27% 0.047 94)",
+          "oklch(38% 0.061 94)",
+          "oklch(50% 0.067 94)",
+          "oklch(61% 0.067 94)",
+          "oklch(73% 0.057 94)",
+          "oklch(84% 0.037 94)",
+          "oklch(95% 0.013 94)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page headings."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "List groups and panel headings."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Paragraph under a heading."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Buttons and standalone links."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Status pills, ticket controls and notes."
+      }
+    },
+    "shadows": [
+      {
+        "name": "ticket",
+        "value": "0 24px 48px -16px rgb(2 0 36 / 0.5)",
+        "purpose": "the sample ticket over live air."
+      },
+      {
+        "name": "device",
+        "value": "0 32px 56px -20px rgb(2 0 36 / 0.6)",
+        "purpose": "the working phone on blue."
+      },
+      {
+        "name": "menu",
+        "value": "0 24px 32px -16px rgb(2 0 36 / 0.35)",
+        "purpose": "the open mobile menu."
+      }
+    ],
+    "motion": [
+      {
+        "name": "out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Easing for all interface transitions."
+      },
+      {
+        "name": "control",
+        "value": "0.25s",
+        "purpose": "Button and choice color changes."
+      },
+      {
+        "name": "segment",
+        "value": "0.4s",
+        "purpose": "Ticket stage control."
+      },
+      {
+        "name": "arrive",
+        "value": "0.5s",
+        "purpose": "Flash on a new office log row."
+      },
+      {
+        "name": "status",
+        "value": "0.6s",
+        "purpose": "Status pill color change."
+      },
+      {
+        "name": "air-in",
+        "value": "0.9s",
+        "purpose": "Live air fades in."
+      },
+      {
+        "name": "air-stage",
+        "value": "3.2s",
+        "purpose": "Pause between ticket stages when the hero plays once."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "ink-corner",
+        "value": "1100px"
+      },
+      {
+        "name": "nav-collapse",
+        "value": "900px"
+      },
+      {
+        "name": "hero-stack",
+        "value": "819px"
+      },
+      {
+        "name": "phone-stack",
+        "value": "760px"
+      },
+      {
+        "name": "single-column",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Gold Button",
+      "kind": "button",
+      "refersTo": "button-gold",
+      "description": "The demo action on blue and navy grounds.",
+      "html": "<div class=\"ds-ground\"><button class=\"ds-btn-gold\">Schedule a demo</button></div>",
+      "css": ".ds-ground{padding:1.5rem;background:var(--blue)}.ds-btn-gold{font-family:\"Mona Sans Variable\",system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.7rem 1.6rem;border:0;border-radius:999px;font-size:1.0625rem;font-weight:660;background:var(--gold);color:var(--navy);cursor:pointer;transition:background-color .25s var(--out),color .25s var(--out)}.ds-btn-gold:hover{background:#fff;color:var(--navy)}.ds-btn-gold:focus-visible{outline:3px solid #fff;outline-offset:3px}"
+    },
+    {
+      "name": "Blue Button",
+      "kind": "button",
+      "refersTo": "button-blue",
+      "description": "Main action on white, ice and the phone screen.",
+      "html": "<button class=\"ds-btn-blue\">See all Froid features</button>",
+      "css": ".ds-btn-blue{font-family:\"Mona Sans Variable\",system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.7rem 1.6rem;border:0;border-radius:999px;font-size:1.0625rem;font-weight:660;background:var(--blue);color:#fff;cursor:pointer;transition:background-color .25s var(--out),color .25s var(--out)}.ds-btn-blue:hover{background:var(--navy);color:#fff}.ds-btn-blue:focus-visible{outline:3px solid var(--blue);outline-offset:3px}"
+    },
+    {
+      "name": "Status Pills",
+      "kind": "chip",
+      "refersTo": "status-open",
+      "description": "Yellow while a job is open, blue when complete.",
+      "html": "<span class=\"ds-status\">New</span> <span class=\"ds-status ds-status-complete\">Completed</span>",
+      "css": ".ds-status{font-family:\"Mona Sans Variable\",system-ui,sans-serif;display:inline-block;padding:.2rem .7rem;border-radius:999px;font-size:.875rem;font-weight:640;background:var(--gold);color:var(--navy)}.ds-status-complete{background:var(--blue);color:#fff}"
+    },
+    {
+      "name": "Sample Ticket",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Floating ticket with the three-stage control.",
+      "html": "<div class=\"ds-ticket\"><div class=\"ds-ticket-top\"><strong>No cooling, lobby</strong><span class=\"ds-ticket-status\">In progress</span></div><p>Arrival is stamped with the address. Hours, photos and spares go on the ticket.</p><div class=\"ds-steps\"><button class=\"ds-done\">Ticket raised</button><button class=\"ds-on\" aria-pressed=\"true\">Engineer on site</button><button>Report signed</button></div></div>",
+      "css": ".ds-ticket{font-family:\"Mona Sans Variable\",system-ui,sans-serif;max-width:392px;box-sizing:border-box;padding:1.35rem;border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 24px 48px -16px rgb(2 0 36 / .5)}.ds-ticket-top{display:flex;justify-content:space-between;gap:.5rem}.ds-ticket strong{font-size:1.0625rem;font-weight:700;font-stretch:105%}.ds-ticket-status{padding:.2rem .7rem;border-radius:999px;background:var(--gold);color:var(--navy);font-size:.875rem;font-weight:640}.ds-ticket p{margin:.7rem 0 1rem;font-size:.9688rem;line-height:1.5}.ds-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ds-steps button{font:600 .875rem/1.2 \"Mona Sans Variable\",system-ui,sans-serif;min-height:58px;padding:.4rem .5rem;border:0;border-radius:9px;background:#e6edfb;color:var(--ink);cursor:pointer;transition:background-color .4s var(--out)}.ds-steps .ds-done{background:#c3d3f7}.ds-steps button:hover{background:#aec3f3}.ds-steps .ds-on,.ds-steps .ds-on:hover{background:var(--blue);color:#fff}.ds-steps button:focus-visible{outline:3px solid var(--navy);outline-offset:3px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled field for forms and search.",
+      "html": "<label class=\"ds-field\">Company name<input type=\"text\"></label>",
+      "css": ".ds-field{font-family:\"Mona Sans Variable\",system-ui,sans-serif;display:grid;gap:.35rem;color:var(--ink);font-size:1.0625rem;font-weight:620}.ds-field input{font:inherit;font-weight:400;color:inherit;box-sizing:border-box;width:100%;min-height:50px;padding:.7rem .9rem;border:1.5px solid #6d7aa8;border-radius:9px;background:#fff;caret-color:var(--blue)}.ds-field input:focus-visible{border-color:var(--blue);outline:3px solid var(--blue)}"
+    },
+    {
+      "name": "Choice Group",
+      "kind": "chip",
+      "refersTo": "choice",
+      "description": "Single choice among short options.",
+      "html": "<div class=\"ds-choices\"><label><input type=\"radio\" name=\"ds-c\" checked><span>Monthly</span></label><label><input type=\"radio\" name=\"ds-c\"><span>Yearly</span></label></div>",
+      "css": ".ds-choices{font-family:\"Mona Sans Variable\",system-ui,sans-serif;display:grid;grid-template-columns:1fr 1fr;gap:6px;color:var(--ink)}.ds-choices label{position:relative}.ds-choices input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.ds-choices span{display:grid;place-items:center;min-height:50px;border-radius:9px;background:#c9d8f8;font-size:.9375rem;font-weight:620;transition:background-color .25s var(--out),color .25s var(--out)}.ds-choices input:hover+span{background:#aec3f3}.ds-choices input:checked+span{background:var(--blue);color:#fff}.ds-choices input:focus-visible+span{outline:3px solid var(--navy);outline-offset:2px}"
+    },
+    {
+      "name": "Navigation Links",
+      "kind": "nav",
+      "description": "Header links; blue underline marks hover and the current page.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Froid</a><a href=\"#\">MainMan</a><a href=\"#\">Customers</a></nav>",
+      "css": ".ds-nav{font-family:\"Mona Sans Variable\",system-ui,sans-serif;display:flex;align-items:center;gap:2rem;min-height:72px;background:#fff}.ds-nav a{padding-block:.65rem;color:var(--ink);font-size:1.0625rem;font-weight:560;text-decoration:none;text-underline-offset:.2em}.ds-nav a:hover,.ds-nav a[aria-current]{color:var(--blue);text-decoration:underline;text-decoration-thickness:2px}.ds-nav a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}"
+    },
+    {
+      "name": "Hairline Index",
+      "kind": "custom",
+      "description": "Open grouped list for features.",
+      "html": "<dl class=\"ds-index\"><div><dt>On site</dt><dd>Works offline<br>Scan a QR code to create a ticket</dd></div><div><dt>With the customer</dt><dd>Signature captured on the phone<br>Detailed PDF service report</dd></div></dl>",
+      "css": ".ds-index{font-family:\"Mona Sans Variable\",system-ui,sans-serif;margin:0;color:var(--ink);font-size:1.0625rem;line-height:1.6}.ds-index div{display:grid;grid-template-columns:1fr 2fr;gap:.75rem 2rem;padding-block:1.6rem;border-top:1px solid var(--line)}.ds-index dt{font-size:1.3125rem;line-height:1.3;font-weight:700;font-stretch:108%}.ds-index dd{margin:0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Ink in Moving Air",
+    "overview": "Froid's world is suminagashi marbling read as airflow. White, navy and yellow ink moves over royal blue, pushed by a real-looking wall AC unit and settling into ringed contours. The picture is tied to the product: warm yellow air turns to cold white air as a service ticket moves to a signed report.\n\nThe marbling is loud, so the rest is plain. Reading sections are white, type is one wide, heavy family, and content sits in open columns divided by hairlines. Full-width blocks of blue, gold or navy interrupt the white. Panels are kept for things a visitor can operate or a result they produced.\n\nMotion belongs to the air and to state. The home hero runs live: gold warm dust and white and pale-blue snowflakes leave the AC unit. Inner page heads and closing sections carry marbled ink stills. Interface changes are color fades on one ease-out curve, with no scroll reveals.",
+    "keyCharacteristics": [
+      "Marbled ink in four brand colors only",
+      "One variable typeface, wide and heavy for headings",
+      "Flat color bands, white reading space, hairline lists",
+      "Pill buttons and soft-cornered working panels",
+      "Product-like controls that the visitor can operate"
+    ],
+    "rules": [
+      {
+        "name": "The Warm and Cold Rule",
+        "body": "In the air, yellow is warm and white is cold. On a ticket status, yellow is still open; blue, or white on a blue ground, is complete.",
+        "section": "colors"
+      },
+      {
+        "name": "The Four Inks Rule",
+        "body": "Marbling uses royal blue, white, warm yellow and night navy. No other hue enters the ink. Supplied logos and photographs keep their own colors.",
+        "section": "colors"
+      },
+      {
+        "name": "The Navy on Yellow Rule",
+        "body": "Text and icons on yellow are always night navy.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Hierarchy comes from Mona Sans width, weight and size. There is no second typeface.",
+        "section": "typography"
+      },
+      {
+        "name": "The Steady Figures Rule",
+        "body": "Dates, durations and counters use tabular numerals.",
+        "section": "typography"
+      },
+      {
+        "name": "The Floating Object Rule",
+        "body": "A shadow means the object floats over something. Sections, photos, forms and result panels stay flat.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep ink to royal blue, white, warm yellow and night navy.",
+      "Do keep a quiet area under any text placed over ink.",
+      "Do set headings in Mona Sans at width 116% and weight 760.",
+      "Do use gold buttons on blue or navy, and blue buttons on light grounds.",
+      "Do give moving air a pause control, a reduced-motion state and a still fallback.",
+      "Do use hairline lists for features and panels for things people operate.",
+      "Do keep touch controls at least 44px high."
+    ],
+    "donts": [
+      "Don't put white text on yellow.",
+      "Don't show completed work in yellow.",
+      "Don't add shadows to sections, photos, forms or result panels.",
+      "Don't add a second typeface.",
+      "Don't recolor the Froid, MainMan or TeraObjects logos."
+    ]
+  }
+}

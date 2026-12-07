@@ -1,70 +1,50 @@
+import { Link } from "react-router-dom";
+import StoreBadges from "./StoreBadges";
+
+const SOCIAL = [
+  ["LinkedIn", "https://www.linkedin.com/company/teraobjects-india/?viewAsMember=true"],
+  ["Instagram", "https://www.instagram.com/terarobots_india?igsh=MWtsOXg3aGd4aDNpZQ%3D%3D&utm_source=qr"],
+  ["YouTube", "https://www.youtube.com/@TerarobotsIndia"],
+];
+
 export default function Footer() {
   return (
-    <>
-      <footer id="contact" className="footer">
-        <div className="container footer-grid">
-
-          <div className="footer-col">
-            <div className="footer-logo-wrapper">
-              {/* <div className="footer-logo-icon"></div> */}
-              <img src="/assets/logo.png" alt="Froid Logo" className="footer-logo-img" />
-            </div>
-            <p className="footer-address">
-              Nilampathinjamugal Rajagiri Valley Rd, Kakkanad, Kerala 682039
-            </p>
-            <div className="footer-contact">
-              <p><strong>Contact Sales</strong> sales@teraobjects.com</p>
-              <p><strong>Phone</strong> (+91) 8089 637 009</p>
-            </div>
-          </div>
-
-          <div className="footer-col">
-            <p className="footer-address">
-              57 Genting Lane, #04-00 Gani Building, Singapore 349564
-            </p>
-            <div className="footer-contact">
-              <p><strong>Email</strong> sales@oneclicksolutions.com.sg</p>
-              <p><strong>Phone</strong>  +65 901 65 538</p>
-            </div>
-          </div>
-
-          <div className="footer-col">
-            <h4 className="footer-heading">Solutions</h4>
-            <ul className="footer-list">
-              <li>Facility Maintenance</li>
-              <li>Field Service</li>
-            </ul>
-
-            <div className="social-row">
-              <a href="https://www.linkedin.com/company/teraobjects-india/?viewAsMember=true" target="_blank" rel="noreferrer">
-                <img src="/assets/linkedin-icon.png" />
-              </a>
-              <a href="https://www.instagram.com/terarobots_india?igsh=MWtsOXg3aGd4aDNpZQ%3D%3D&utm_source=qr" target="_blank" rel="noreferrer">
-                <img src="/assets/social-icon.png" />
-              </a>
-              <a href="https://www.youtube.com/@TerarobotsIndia" target="_blank" rel="noreferrer">
-                <img src="/assets/youtube-icon.png" />
-              </a>
-            </div>
-          </div>
-
-          <div className="footer-col footer-col-badges">
-            <div className="footer-badges">
-              <a href="https://apps.apple.com/in/app/froid/id6748016484" target="_blank" rel="noreferrer">
-                <img src="/assets/app-store.png" />
-              </a>
-              <a href="https://play.google.com/store/apps/details?id=com.teraobjects.ind.froid" target="_blank" rel="noreferrer">
-                <img src="/assets/google-play.png" />
-              </a>
-            </div>
-
-            <div className="footer-illustration">
-              <img src="/assets/contact-image.png" />
-            </div>
-          </div>
-
+    <footer id="contact" className="footer">
+      <div className="wrap footer-grid">
+        <div>
+          <img className="footer-logo" src="/media/teraobjects.webp" alt="TeraObjects" width="600" height="96" loading="lazy" />
+          <address>
+            <p>Nilampathinjamugal, Rajagiri Valley Rd, Kakkanad, Kerala 682039</p>
+            <p><a href="mailto:sales@teraobjects.com">sales@teraobjects.com</a></p>
+            <p><a href="tel:+918089637009">+91 8089 637 009</a></p>
+          </address>
         </div>
-      </footer>
-    </>
+        <div>
+          <h2>One Click Solutions, Singapore</h2>
+          <address>
+            <p>57 Genting Lane, #04-00 Gani Building, Singapore 349564</p>
+            <p><a href="mailto:sales@oneclicksolutions.com.sg">sales@oneclicksolutions.com.sg</a></p>
+            <p><a href="tel:+6590165538">+65 9016 5538</a></p>
+          </address>
+        </div>
+        <div>
+          <h2>Products</h2>
+          <ul>
+            <li><Link to="/solutions">Froid, field service</Link></li>
+            <li><Link to="/mainman">MainMan, facility maintenance</Link></li>
+            <li><Link to="/demo">Schedule a demo</Link></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Follow us</h2>
+          <ul>
+            {SOCIAL.map(([name, href]) => (
+              <li key={name}><a href={href} target="_blank" rel="noreferrer">{name}</a></li>
+            ))}
+          </ul>
+        </div>
+        <StoreBadges />
+      </div>
+    </footer>
   );
 }

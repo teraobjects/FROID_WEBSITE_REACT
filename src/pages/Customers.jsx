@@ -1,91 +1,56 @@
-import { useEffect } from "react";
-import Header from "../components/Header";      
-import Footer from "../components/Footer";
+import { useState } from "react";
+import Globe from "../components/Globe";
 import CTA from "../components/CTA";
+import usePageTitle from "../components/usePageTitle";
+
+const INDIA = { team: "TeraObjects, Kerala", email: "sales@teraobjects.com", phone: "+91 8089 637 009" };
+const SINGAPORE = { team: "One Click Solutions, Singapore", email: "sales@oneclicksolutions.com.sg", phone: "+65 9016 5538" };
+const PLACES = [
+  { name: "Saudi Arabia", at: [24.7, 46.7], contact: INDIA },
+  { name: "India", at: [10.0, 76.3], contact: INDIA },
+  { name: "Nepal", at: [27.7, 85.3], contact: INDIA },
+  { name: "Singapore", at: [1.35, 103.8], contact: SINGAPORE },
+];
 
 export default function Customers() {
-
-  // Counter animation
-  useEffect(() => {
-    const counters = document.querySelectorAll(".counter");
-
-    counters.forEach(counter => {
-      const target = +counter.getAttribute("data-target");
-      let current = 0;
-      const speed = 100;
-
-      const updateCounter = () => {
-        const increment = target / speed;
-        if (current < target) {
-          current += increment;
-          counter.innerText = Math.ceil(current);
-          setTimeout(updateCounter, 20);
-        } else {
-          counter.innerText = target;
-        }
-      };
-
-      updateCounter();
-    });
-  }, []);
-
+  usePageTitle("Customers | Froid");
+  const [place, setPlace] = useState(1);
   return (
-    <div className="page">
-
-      {/* ===== HEADER ===== */}
-      <Header />
-
-      <main>
-
-        {/* ===== HERO ===== */}
-        <section className="customers-hero">
-          <div className="container customers-hero-content">
-            <h1 className="customers-hero-title">
-              trusted by businesses<br />around the world
-            </h1>
-
-            <div className="customers-hero-map">
-              <img
-                src="/assets/map-against-white-background 1.png"
-                alt="World Map"
-                className="world-map-image"
-                loading="lazy"
-                decoding="async"
-              />
-
-              <div className="map-pin pin-1" data-location="India"></div>
-              <div className="map-pin pin-2" data-location="Saudi Arabia"></div>
-              <div className="map-pin pin-3" data-location="Nepal"></div>
-              <div className="map-pin pin-4" data-location="Singapore"></div>
+    <>
+      <section className="world">
+        <div className="wrap">
+          <h1>Trusted by businesses in four countries.</h1>
+          <p className="lead">Choose a country to see who to talk to.</p>
+        </div>
+        <div className="wrap globe-area">
+          <div className="globe-side">
+            <div role="group" aria-label="Countries" className="countries">
+              {PLACES.map((p, i) => (
+                <button key={p.name} type="button" aria-pressed={i === place} onClick={() => setPlace(i)}>{p.name}</button>
+              ))}
+            </div>
+            <div className="contact-card" aria-live="polite">
+              <h2>{PLACES[place].name}</h2>
+              <p>{PLACES[place].contact.team}</p>
+              <p><a href={`mailto:${PLACES[place].contact.email}`}>{PLACES[place].contact.email}</a></p>
+              <p><a href={`tel:${PLACES[place].contact.phone.replaceAll(" ", "")}`}>{PLACES[place].contact.phone}</a></p>
             </div>
           </div>
-        </section>
+          <Globe places={PLACES} active={place} hub={PLACES[1]} />
+        </div>
+      </section>
 
-        {/* ===== STATS ===== */}
-        <section className="stats">
-          <div className="container stats-grid">
-            <div className="stat">
-              <div className="stat-value counter" data-target="7">0</div>
-              <div className="stat-label">clients</div>
-            </div>
-            <div className="stat">
-              <div className="stat-value counter" data-target="2772">0</div>
-              <div className="stat-label">no of machines</div>
-            </div>
-            <div className="stat">
-              <div className="stat-value counter" data-target="151">0</div>
-              <div className="stat-label">users</div>
-            </div>
+      <section className="band">
+        <div className="wrap split stand">
+          <div>
+            <h2>Every engineer. Every ticket. Every customer.</h2>
+            <p className="lead">When your customers are spread across cities, Froid lets you run every branch from one place, plan routes and see who is nearest to the next job.</p>
           </div>
-        </section>
+          <img src="/media/engineers.webp" alt="Two service engineers with a laptop" width="1197" height="1122" loading="lazy" />
+        </div>
+      </section>
 
-        {/* ===== CTA ===== */}
-
-      </main>
-
-      {/* ===== FOOTER ===== */}
-      <CTA />
-      <Footer />
-    </div>
+      <CTA ink={4} />
+    </>
   );
 }
