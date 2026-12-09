@@ -27,6 +27,7 @@ The site opens at http://localhost:5173.
 | `/customers` | `src/pages/Customers.jsx` |
 | `/demo` | `src/pages/Demo.jsx` |
 | `/webinar` | `src/pages/Webinar.jsx` |
+| `/privacy` | `src/pages/Privacy.jsx` (policy text as supplied, update it there) |
 
 The live air conditioner in the home hero is in `src/air/`. All styles are in `src/styles.css`. Images and logos are in `public/media/`.
 

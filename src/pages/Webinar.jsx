@@ -30,6 +30,7 @@ function Register({ engineers }) {
       <label>Mobile number<input type="tel" name="Phone" autoComplete="tel" pattern="[0-9+\s\-]{10,18}" title="A mobile number with at least 10 digits" required /></label>
       {status === "error" && <p className="form-error" role="alert">That didn’t go through. Try again, or call <a href="tel:+918089637009">+91 8089 637 009</a>.</p>}
       <button type="submit" className="btn btn-blue" disabled={status === "sending"}>{status === "sending" ? "Sending…" : ended ? "Send my details" : "Register me"}</button>
+      <p className="web-privacy">By registering you acknowledge our <Link to="/privacy">Privacy Policy</Link>.</p>
     </form>
   );
 }
