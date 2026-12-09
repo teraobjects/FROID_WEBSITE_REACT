@@ -46,6 +46,7 @@ export default function Footer() {
           </ul>
         </div>
         <StoreBadges />
+        <p className="footer-legal"><Link to="/privacy">Privacy policy</Link></p>
       </div>
     </footer>
   );

@@ -389,6 +389,25 @@ h1 + .lead, h2 + .lead { margin-top: 1.5rem; }
   .ticker-set:nth-child(n + 2) { display: none; }
 }
 
+/* Privacy policy */
+.pagehead-compact { min-height: 0; padding-block: clamp(3.5rem, 6vw, 5rem) clamp(2.5rem, 4vw, 3.5rem); }
+.pagehead-compact h1 { max-width: none; }
+.pagehead-compact p { max-width: 40em; margin-bottom: 0; }
+.legal { padding-block: clamp(3rem, 6vw, 5rem) var(--gap); }
+.legal-text { max-width: 43rem; }
+.legal-intro { margin-bottom: 1.5rem; font-size: 1.25rem; line-height: 1.55; text-wrap: pretty; }
+.legal-text section { padding-block: 1.75rem; border-top: 1px solid var(--line); }
+.legal-text h2 { margin-bottom: 0.8rem; font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 700; font-stretch: 108%; letter-spacing: -0.01em; line-height: 1.25; }
+.legal-text p + p, .legal-text p + ul, .legal-text address p + p { margin-top: 0.8rem; }
+.legal-text ul { padding-left: 1.4rem; list-style: disc; }
+.legal-text li { margin-top: 0.4rem; padding-left: 0.2rem; }
+.legal-text li::marker { color: var(--blue); }
+.legal-text address { margin-top: 0.8rem; }
+.legal-text a { color: var(--blue-deep); font-weight: 600; }
+.legal-ack { margin-top: 1rem; padding: 1.25rem 1.5rem; border-radius: 12px; background: #eaf0fc; font-weight: 600; }
+.web-privacy { font-size: 0.9375rem; }
+.footer-legal { grid-column: 1 / -1; margin-top: -0.5rem; font-size: 0.9375rem; }
+
 /* Close and footer */
 .close { background: var(--navy) url("/media/ink-navy.webp") left top / cover; color: #fff; padding-block: clamp(5rem, 11vw, 10rem); }
 .close-2 { background-image: url("/media/ink-navy-2.webp"); }
@@ -476,6 +495,7 @@ h1 + .lead, h2 + .lead { margin-top: 1.5rem; }
   .place, .index > div, .index dd ul, .footer-grid { grid-template-columns: minmax(0, 1fr); }
   .footer h2 { min-height: 0; }
   .pagehead { background-size: 330px auto; padding-top: 270px; }
+  .pagehead-compact { padding-top: 210px; padding-bottom: 2.5rem; }
   .close[class] { background-size: 340px auto; padding-bottom: 270px; }
   .pagehead h1, .pagehead p, .close h2, .close p { max-width: none; }
   .choices { grid-template-columns: 1fr 1fr; }

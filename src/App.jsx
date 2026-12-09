@@ -8,6 +8,7 @@ import Solutions from "./pages/Solutions";
 import MainMan from "./pages/MainMan";
 import Customers from "./pages/Customers";
 import Demo from "./pages/Demo";
+import Privacy from "./pages/Privacy";
 import Webinar from "./pages/Webinar";
 import NotFound from "./pages/NotFound";
 import { WEBINAR, ended } from "./webinar";
@@ -48,6 +49,7 @@ export default function App() {
           <Route path="/mainman" element={<MainMan />} />
           <Route path="/customers" element={<Customers />} />
           <Route path="/demo" element={<Demo />} />
+          <Route path="/privacy" element={<Privacy />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
