@@ -16,7 +16,7 @@ const SECTIONS = [
     "Participants will be informed before recording begins. If recordings are intended for public distribution or promotional use, appropriate consent will be obtained.",
   ]],
   ["4. Sharing of Information", [
-    "TeraRobots India does not sell or rent participants’ personal information to third parties.",
+    "TeraObjects India does not sell or rent participants’ personal information to third parties.",
     "Information may be shared with webinar hosting platforms or service providers only when necessary to conduct the webinar or provide related services.",
   ]],
   ["5. Data Security", ["We take reasonable measures to protect participants’ personal information against unauthorized access, misuse, alteration, or disclosure."]],
@@ -33,13 +33,13 @@ export default function Privacy() {
   return (
     <>
       <PageHead title="Privacy policy" compact>
-        <p>TeraRobots India – Online Webinars<br />Effective Date: 9 Dec 2026</p>
+        <p>TeraObjects India – Online Webinars<br />Effective Date: 9 Dec 2026</p>
       </PageHead>
 
       <article className="legal">
         <div className="wrap">
           <div className="legal-text">
-            <p className="legal-intro">At TeraRobots India, we respect your privacy and are committed to protecting the personal information you share with us when registering for or participating in our online webinars.</p>
+            <p className="legal-intro">At TeraObjects India, we respect your privacy and are committed to protecting the personal information you share with us when registering for or participating in our online webinars.</p>
 
             {SECTIONS.map(([title, blocks]) => (
               <section key={title}>
@@ -54,7 +54,7 @@ export default function Privacy() {
               <h2>10. Contact Us</h2>
               <p>For any questions, concerns, or requests regarding this Privacy Policy, please contact:</p>
               <address>
-                <p>TeraRobots India<br />Nilampathinjimugal, Rajagiri Valley Road,<br />Kakkanad, Kochi, Kerala – 682039.</p>
+                <p>TeraObjects India<br />Nilampathinjimugal, Rajagiri Valley Road,<br />Kakkanad, Kochi, Kerala – 682039.</p>
                 <p>Phone: <a href="tel:+918089637009">80896 37009</a><br />Email: <a href="mailto:admin@teraobjects.com">admin@teraobjects.com</a></p>
               </address>
             </section>
